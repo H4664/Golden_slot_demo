@@ -1,187 +1,639 @@
 
+
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>GOLDEN SLOT</title>
+
 <style>
+
 *{box-sizing:border-box}
+
 body{
- margin:0;min-height:100vh;text-align:center;
- color:#ffe6a0;font-family:Arial,sans-serif;
- background:radial-gradient(ellipse at top,#493511,#100d07 55%,#050505);
- padding:20px 12px;
+
+ margin:0;min-height:100vh;padding:22px 14px;
+
+ background:radial-gradient(circle at top,#44300b,#100d08 65%);
+
+ color:#ffe7a0;font-family:Arial,sans-serif;text-align:center;
+
 }
+
 h1{
- font-size:38px;letter-spacing:5px;
- color:#ffe49a;text-shadow:0 0 10px #ffbd35,0 0 30px #b77b0c;
- margin:22px 0 5px;
+
+ color:#ffd45b;font-size:36px;letter-spacing:4px;
+
+ text-shadow:0 0 15px #ffb700;margin:12px 0 5px;
+
 }
-.subtitle{color:#c6a85f;letter-spacing:3px;font-size:11px}
+
+.sub{color:#c9a85c;letter-spacing:3px;font-size:12px}
+
 .panel{
- max-width:430px;margin:25px auto;padding:20px 14px;
- border:3px solid #c99a35;border-radius:25px;
- background:linear-gradient(145deg,#3a2b12,#171108 45%,#090909);
- box-shadow:0 0 20px #d69b2b55,inset 0 0 20px #e4b64a22;
+
+ max-width:430px;margin:22px auto;padding:22px 16px;
+
+ border:2px solid #c99528;border-radius:22px;
+
+ background:linear-gradient(145deg,#30220c,#100d08);
+
+ box-shadow:0 0 25px #a8751b66,inset 0 0 20px #000;
+
 }
-.label{font-size:12px;color:#d6b76d;letter-spacing:2px}
+
 .balance{
- font-size:28px;font-weight:bold;color:#ffe49a;
- margin:10px;text-shadow:0 0 12px #d99a26;
+
+ font-size:18px;color:#f7d77e;margin:12px 0 20px;
+
 }
-.machine{
- padding:18px 8px;border:3px solid #e4b94e;
- border-radius:18px;background:linear-gradient(#100e09,#29200e,#100e09);
- box-shadow:inset 0 0 20px #e8b94a55,0 0 15px #bd882b55;
+
+.balance strong{font-size:25px;color:#fff0a5}
+
+.reels{
+
+ display:flex;justify-content:center;gap:10px;margin:18px 0;
+
 }
-.reels{display:flex;justify-content:center;gap:8px}
+
 .reel{
- width:30%;height:95px;border-radius:12px;
- display:grid;place-items:center;font-size:48px;
- background:linear-gradient(145deg,#fff4d0,#c5a75f,#fff0c2);
- box-shadow:inset 0 0 10px #70501a;
- border:2px solid #fff0bc;
+
+ width:92px;height:105px;display:flex;align-items:center;
+
+ justify-content:center;font-size:53px;
+
+ background:linear-gradient(#fff4ca,#d9ad48);
+
+ border:4px solid #a97820;border-radius:14px;
+
+ box-shadow:inset 0 0 12px #8c5a0b,0 5px 12px #000;
+
+ color:#222;
+
 }
-.reel.spin{animation:shake .12s infinite alternate}
-@keyframes shake{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+
+.reel.spinning{animation:shake .12s infinite}
+
+@keyframes shake{
+
+ 0%{transform:translateY(-3px)}
+
+ 50%{transform:translateY(3px)}
+
+ 100%{transform:translateY(-3px)}
+
+}
+
 button{
- border:0;border-radius:40px;padding:15px 35px;
- font-size:17px;font-weight:900;letter-spacing:2px;
- color:#281900;
- background:linear-gradient(180deg,#fff0a7,#e4ad32,#98620a);
- box-shadow:0 5px 0 #714606,0 0 25px #ffca4d66;
+
+ border:0;border-radius:12px;padding:14px 20px;
+
+ font-weight:bold;font-size:16px;cursor:pointer;
+
 }
-button:active{transform:translateY(3px)}
+
+#spinBtn{
+
+ width:90%;max-width:300px;color:#241600;
+
+ background:linear-gradient(135deg,#fff0a0,#e5a51d,#fff0a0);
+
+ box-shadow:0 0 16px #e9a91d88;
+
+ font-size:21px;letter-spacing:2px;
+
+}
+
 button:disabled{opacity:.5}
-.bet{margin:18px;color:#e7c778;font-size:13px}
-#message{min-height:38px;margin:18px 0 0;font-size:15px;color:#ffe49a;font-weight:bold}
+
+#soundBtn{
+
+ margin-top:14px;background:#35270e;color:#ffdb75;
+
+ border:1px solid #bd8a2c;font-size:13px;padding:9px 14px;
+
+}
+
+#message{
+
+ min-height:38px;margin:18px 0 8px;
+
+ font-size:19px;font-weight:bold;color:#ffe08a;
+
+}
+
 .bonus{
- max-width:430px;margin:20px auto;padding:20px 12px;
- border:2px solid #c99a35;border-radius:20px;
- background:linear-gradient(145deg,#32230c,#100d08);
- box-shadow:0 0 20px #d69b2b33;
+
+ margin-top:25px;padding:17px 10px;
+
+ border:1px solid #b98a31;border-radius:16px;
+
+ background:#211708;
+
 }
+
+.label{letter-spacing:3px;color:#f5cc68;font-size:13px}
+
 .gift{
- font-size:65px;display:block;margin:8px auto;
+
+ font-size:60px;display:block;margin:8px auto;
+
  filter:drop-shadow(0 0 12px #ffce54);
+
  animation:gift 1.5s infinite ease-in-out;
+
 }
+
 @keyframes gift{
+
  0%,100%{transform:translateY(0) rotate(-4deg)}
+
  50%{transform:translateY(-8px) rotate(4deg)}
+
 }
-.bonus button{margin-top:10px}
-.small{font-size:11px;color:#bca36d;margin-top:12px}
-footer{font-size:10px;color:#88764f;margin:25px 0}
+
+#bonusBtn{
+
+ background:linear-gradient(135deg,#ffe9a1,#d99b22);
+
+ color:#291900;font-size:14px;
+
+}
+
+.small{font-size:11px;color:#a88b51;margin-top:10px}
+
+#jackpot{
+
+ display:none;position:fixed;inset:0;z-index:10;
+
+ background:#100b00ed;align-items:center;justify-content:center;
+
+ flex-direction:column;overflow:hidden;
+
+}
+
+#jackpot.show{display:flex}
+
+.jackTitle{
+
+ color:#ffe36a;font-size:clamp(42px,12vw,68px);
+
+ font-weight:900;text-shadow:0 0 15px #ff9d00,0 0 35px #ffcf00;
+
+ animation:pop .55s infinite alternate;
+
+}
+
+@keyframes pop{from{transform:scale(1)}to{transform:scale(1.12)}}
+
+.jackSub{color:white;font-size:20px;margin:15px}
+
+.coins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+
+.coin{
+
+ position:absolute;top:-40px;font-size:27px;
+
+ animation:fall 2.5s linear forwards;
+
+}
+
+@keyframes fall{
+
+ to{transform:translateY(110vh) rotate(720deg);opacity:.2}
+
+}
+
+#jackClose{
+
+ margin-top:25px;background:linear-gradient(135deg,#fff0a0,#d99b22);
+
+ color:#291900;z-index:2;
+
+}
+
+footer{font-size:10px;color:#887044;margin:20px auto}
+
 </style>
+
 </head>
+
 <body>
+
 <h1>GOLDEN SLOT</h1>
-<div class="subtitle">★ PREMIUM DEMO GAME ★</div>
+
+<div class="sub">PREMIUM DEMO GAME</div>
 
 <div class="panel">
- <div class="label">YOUR VIRTUAL BALANCE</div>
- <div class="balance"><span id="credits">10000</span> GC</div>
- <div class="machine">
-  <div class="reels">
-   <div class="reel" id="r1">🍒</div>
-   <div class="reel" id="r2">💎</div>
-   <div class="reel" id="r3">⭐</div>
-  </div>
+
+ <div class="balance">YOUR GC BALANCE<br>
+
+  <strong id="credits">10,000 GC</strong>
+
  </div>
- <div class="bet">DEMO BET : 10 VIRTUAL CREDITS</div>
- <button id="spin" onclick="spin()">SPIN</button>
+
+ <div class="reels">
+
+  <div class="reel" id="r0">🍒</div>
+
+  <div class="reel" id="r1">🔔</div>
+
+  <div class="reel" id="r2">🍋</div>
+
+ </div>
+
+ <button id="spinBtn" onclick="spin()">SPIN</button>
+
  <div id="message">GOOD LUCK!</div>
- <div class="small">3 MATCH = +100 VIRTUAL CREDITS</div>
+
+ <button id="soundBtn" onclick="toggleSound()">🔊 SOUND ON</button>
+
+ <div class="bonus">
+
+  <div class="label">DAILY GIFT</div>
+
+  <span class="gift" id="gift">🎁</span>
+
+  <div id="bonusText">YOUR DAILY GIFT IS READY!</div>
+
+  <br>
+
+  <button id="bonusBtn" onclick="claimBonus()">OPEN GIFT +500 GC</button>
+
+  <div class="small">ONE FREE DEMO GIFT PER DAY</div>
+
+ </div>
+
 </div>
 
-<div class="bonus">
- <div class="label">DAILY GIFT</div>
- <span class="gift" id="gift">🎁</span>
- <div id="bonusText">YOUR DAILY GIFT IS READY!</div>
- <button id="bonusBtn" onclick="claimBonus()">OPEN GIFT +500 GC</button>
- <div class="small">ONE FREE DEMO GIFT PER DAY</div>
-</div>
+<footer>VIRTUAL CREDITS ONLY · NO REAL MONEY</footer>
 
-<footer>GOLDEN SLOT · VIRTUAL CREDITS ONLY<br>NO REAL MONEY · DEMO GAME</footer>
+<div id="jackpot">
+
+ <div class="coins" id="coins"></div>
+
+ <div class="jackTitle">🎉 JACKPOT 🎉</div>
+
+ <div class="jackSub">777 — MEGA WIN!</div>
+
+ <div style="font-size:30px;color:#ffe27a">+1,000 GC</div>
+
+ <button id="jackClose" onclick="closeJackpot()">COLLECT</button>
+
+</div>
 
 <script>
+
 let credits=10000;
+
+let soundOn=true;
+
+let audioCtx=null;
+
 let busy=false;
-const symbols=["🍒","🍋","🍇","⭐","💎","7️⃣"];
+
+const symbols=["🍒","🍋","🔔","💎","⭐","7️⃣"];
 
 function update(){
- document.getElementById("credits").textContent=credits;
+
+ document.getElementById("credits").textContent=
+
+ credits.toLocaleString()+" GC";
+
 }
-function spin(){
- if(busy)return;
- if(credits<10){
-  document.getElementById("message").textContent="NO CREDITS LEFT!";
-  return;
- }
- busy=true;
- credits-=10;
- update();
- const btn=document.getElementById("spin");
- btn.disabled=true;
- const reels=[
- document.getElementById("r1"),
- document.getElementById("r2"),
- document.getElementById("r3")];
- reels.forEach(r=>r.classList.add("spin"));
- let count=0;
- const timer=setInterval(()=>{
-  reels.forEach(r=>r.textContent=symbols[Math.floor(Math.random()*symbols.length)]);
-  count++;
-  if(count>=12){
-   clearInterval(timer);
-   reels.forEach(r=>r.classList.remove("spin"));
-   const a=symbols[Math.floor(Math.random()*symbols.length)];
-   const b=symbols[Math.floor(Math.random()*symbols.length)];
-   const c=symbols[Math.floor(Math.random()*symbols.length)];
-   reels[0].textContent=a;
-   reels[1].textContent=b;
-   reels[2].textContent=c;
-   if(a===b&&b===c){
-    credits+=100;
-    document.getElementById("message").textContent="🏆 JACKPOT! +100 GC";
-   }else{
-    document.getElementById("message").textContent="TRY AGAIN!";
-   }
-   update();
-   btn.disabled=false;
-   busy=false;
+
+function audio(){
+
+ if(!soundOn)return null;
+
+ try{
+
+  if(!audioCtx){
+
+   const AC=window.AudioContext||window.webkitAudioContext;
+
+   if(!AC)return null;
+
+   audioCtx=new AC();
+
   }
- },100);
+
+  if(audioCtx.state==="suspended")audioCtx.resume();
+
+  return audioCtx;
+
+ }catch(e){return null}
+
 }
-function claimBonus(){
- const today=new Date().toDateString();
- const last=localStorage.getItem("goldenGiftDate");
- const btn=document.getElementById("bonusBtn");
- if(last===today){
-  document.getElementById("bonusText").textContent="GIFT ALREADY OPENED TODAY!";
-  btn.textContent="COME BACK TOMORROW";
-  btn.disabled=true;
+
+function tone(freq,duration,type="sine",volume=0.08,delay=0){
+
+ const ctx=audio();
+
+ if(!ctx)return;
+
+ const osc=ctx.createOscillator();
+
+ const gain=ctx.createGain();
+
+ osc.type=type;
+
+ osc.frequency.setValueAtTime(freq,ctx.currentTime+delay);
+
+ gain.gain.setValueAtTime(volume,ctx.currentTime+delay);
+
+ gain.gain.exponentialRampToValueAtTime(
+
+  0.001,ctx.currentTime+delay+duration
+
+ );
+
+ osc.connect(gain);
+
+ gain.connect(ctx.destination);
+
+ osc.start(ctx.currentTime+delay);
+
+ osc.stop(ctx.currentTime+delay+duration);
+
+}
+
+function spinSound(){
+
+ tone(180,.5,"sawtooth",.045);
+
+ tone(240,.5,"square",.025);
+
+}
+
+function stopSound(){
+
+ tone(650,.12,"triangle",.07);
+
+}
+
+function winSound(){
+
+ tone(523,.18,"sine",.08,0);
+
+ tone(659,.18,"sine",.08,.15);
+
+ tone(784,.25,"sine",.08,.3);
+
+}
+
+function jackpotSound(){
+
+ [523,659,784,1046,1318].forEach((f,i)=>{
+
+  tone(f,.65,"triangle",.11,i*.13);
+
+ });
+
+ tone(110,.9,"sawtooth",.07,.05);
+
+}
+
+function toggleSound(){
+
+ soundOn=!soundOn;
+
+ document.getElementById("soundBtn").textContent=
+
+ soundOn?"🔊 SOUND ON":"🔇 SOUND OFF";
+
+ if(soundOn)tone(700,.12);
+
+}
+
+function spin(){
+
+ if(busy)return;
+
+ if(credits<10){
+
+  document.getElementById("message").textContent="NOT ENOUGH GC!";
+
   return;
+
  }
- credits+=500;
+
+ audio();
+
+ busy=true;
+
+ credits-=10;
+
  update();
- localStorage.setItem("goldenGiftDate",today);
- document.getElementById("gift").textContent="🎉";
- document.getElementById("bonusText").textContent="CONGRATULATIONS! +500 GC";
- btn.textContent="GIFT OPENED";
- btn.disabled=true;
+
+ const results=[
+
+  symbols[Math.floor(Math.random()*symbols.length)],
+
+  symbols[Math.floor(Math.random()*symbols.length)],
+
+  symbols[Math.floor(Math.random()*symbols.length)]
+
+ ];
+
+ document.getElementById("message").textContent="SPINNING...";
+
+ document.getElementById("spinBtn").disabled=true;
+
+ spinSound();
+
+ const reels=[0,1,2];
+
+ const durations=[900,1300,1700];
+
+ reels.forEach((index)=>{
+
+  document.getElementById("r"+index).classList.add("spinning");
+
+ });
+
+ reels.forEach((index)=>{
+
+  let timer=setInterval(()=>{
+
+   document.getElementById("r"+index).textContent=
+
+    symbols[Math.floor(Math.random()*symbols.length)];
+
+  },85);
+
+  setTimeout(()=>{
+
+   clearInterval(timer);
+
+   const reel=document.getElementById("r"+index);
+
+   reel.textContent=results[index];
+
+   reel.classList.remove("spinning");
+
+   stopSound();
+
+   if(index===2){
+
+    finishSpin(results);
+
+   }
+
+  },durations[index]);
+
+ });
+
 }
-function checkBonus(){
- const today=new Date().toDateString();
- if(localStorage.getItem("goldenGiftDate")===today){
-  document.getElementById("bonusText").textContent="GIFT ALREADY OPENED TODAY!";
-  document.getElementById("bonusBtn").textContent="COME BACK TOMORROW";
-  document.getElementById("bonusBtn").disabled=true;
+
+function finishSpin(results){
+
+ const jackpot=results.every(s=>s==="7️⃣");
+
+ const triple=results[0]===results[1]&&results[1]===results[2];
+
+ if(jackpot){
+
+  credits+=1000;
+
+  update();
+
+  document.getElementById("message").textContent="JACKPOT! +1,000 GC";
+
+  jackpotSound();
+
+  showJackpot();
+
+ }else if(triple){
+
+  credits+=100;
+
+  update();
+
+  document.getElementById("message").textContent="NICE WIN! +100 GC";
+
+  winSound();
+
+ }else{
+
+  document.getElementById("message").textContent="TRY AGAIN!";
+
  }
+
+ document.getElementById("spinBtn").disabled=false;
+
+ busy=false;
+
 }
+
+function showJackpot(){
+
+ const box=document.getElementById("jackpot");
+
+ const coins=document.getElementById("coins");
+
+ coins.innerHTML="";
+
+ for(let i=0;i<35;i++){
+
+  const coin=document.createElement("span");
+
+  coin.className="coin";
+
+  coin.textContent="🪙";
+
+  coin.style.left=Math.random()*100+"%";
+
+  coin.style.animationDelay=Math.random()*1.5+"s";
+
+  coins.appendChild(coin);
+
+ }
+
+ box.classList.add("show");
+
+}
+
+function closeJackpot(){
+
+ document.getElementById("jackpot").classList.remove("show");
+
+}
+
+function claimBonus(){
+
+ const today=new Date().toDateString();
+
+ const last=localStorage.getItem("goldenGiftDate");
+
+ const btn=document.getElementById("bonusBtn");
+
+ if(last===today){
+
+  document.getElementById("bonusText").textContent=
+
+   "GIFT ALREADY OPENED TODAY!";
+
+  btn.textContent="COME BACK TOMORROW";
+
+  btn.disabled=true;
+
+  return;
+
+ }
+
+ credits+=500;
+
+ update();
+
+ localStorage.setItem("goldenGiftDate",today);
+
+ document.getElementById("gift").textContent="🎉";
+
+ document.getElementById("bonusText").textContent=
+
+  "CONGRATULATIONS! +500 GC";
+
+ btn.textContent="GIFT OPENED";
+
+ btn.disabled=true;
+
+ winSound();
+
+}
+
+function checkBonus(){
+
+ const today=new Date().toDateString();
+
+ if(localStorage.getItem("goldenGiftDate")===today){
+
+  document.getElementById("bonusText").textContent=
+
+   "GIFT ALREADY OPENED TODAY!";
+
+  document.getElementById("bonusBtn").textContent=
+
+   "COME BACK TOMORROW";
+
+  document.getElementById("bonusBtn").disabled=true;
+
+ }
+
+}
+
+update();
+
 checkBonus();
+
 </script>
+
 </body>
+
 </html>
