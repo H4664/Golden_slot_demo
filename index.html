@@ -42,7 +42,7 @@ h1{
 
 .panel{
 
- max-width:430px;margin:28px auto;padding:20px 14px;
+ max-width:430px;margin:25px auto;padding:20px 14px;
 
  border:3px solid #c99a35;border-radius:25px;
 
@@ -92,13 +92,11 @@ h1{
 
 @keyframes shake{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
 
-.bet{margin:20px;color:#e7c778;font-size:13px}
-
 button{
 
- border:0;border-radius:40px;padding:16px 55px;
+ border:0;border-radius:40px;padding:15px 35px;
 
- font-size:19px;font-weight:900;letter-spacing:3px;
+ font-size:17px;font-weight:900;letter-spacing:2px;
 
  color:#281900;
 
@@ -108,29 +106,47 @@ button{
 
 }
 
-button:active{transform:translateY(4px);box-shadow:0 1px 0 #714606}
+button:active{transform:translateY(3px)}
 
-button:disabled{opacity:.6}
+button:disabled{opacity:.5}
 
-#message{
+.bet{margin:18px;color:#e7c778;font-size:13px}
 
- min-height:45px;margin:20px 0 0;
+#message{min-height:38px;margin:18px 0 0;font-size:15px;color:#ffe49a;font-weight:bold}
 
- font-size:16px;color:#ffe49a;font-weight:bold;
+.bonus{
+
+ max-width:430px;margin:20px auto;padding:20px 12px;
+
+ border:2px solid #c99a35;border-radius:20px;
+
+ background:linear-gradient(145deg,#32230c,#100d08);
+
+ box-shadow:0 0 20px #d69b2b33;
+
+}
+
+.gift{
+
+ font-size:65px;display:block;margin:8px auto;
+
+ filter:drop-shadow(0 0 12px #ffce54);
+
+ animation:gift 1.5s infinite ease-in-out;
 
 }
 
-.small{font-size:11px;color:#a99462;margin-top:20px}
+@keyframes gift{
 
-.reset{
+ 0%,100%{transform:translateY(0) rotate(-4deg)}
 
- margin-top:15px;padding:10px 22px;font-size:12px;
-
- background:linear-gradient(#ddd,#999);box-shadow:none;
-
- letter-spacing:1px;
+ 50%{transform:translateY(-8px) rotate(4deg)}
 
 }
+
+.bonus button{margin-top:10px}
+
+.small{font-size:11px;color:#bca36d;margin-top:12px}
 
 footer{font-size:10px;color:#88764f;margin:25px 0}
 
@@ -172,7 +188,19 @@ footer{font-size:10px;color:#88764f;margin:25px 0}
 
  <div class="small">3 MATCH = +100 VIRTUAL CREDITS</div>
 
- <button class="reset" onclick="resetGame()">RESET DEMO</button>
+</div>
+
+<div class="bonus">
+
+ <div class="label">DAILY GIFT</div>
+
+ <span class="gift" id="gift">🎁</span>
+
+ <div id="bonusText">YOUR DAILY GIFT IS READY!</div>
+
+ <button id="bonusBtn" onclick="claimBonus()">OPEN GIFT +500 GC</button>
+
+ <div class="small">ONE FREE DEMO GIFT PER DAY</div>
 
 </div>
 
@@ -214,7 +242,13 @@ function spin(){
 
  btn.disabled=true;
 
- const reels=[r1,r2,r3];
+ const reels=[
+
+ document.getElementById("r1"),
+
+ document.getElementById("r2"),
+
+ document.getElementById("r3")];
 
  reels.forEach(r=>r.classList.add("spin"));
 
@@ -238,7 +272,11 @@ function spin(){
 
    const c=symbols[Math.floor(Math.random()*symbols.length)];
 
-   r1.textContent=a;r2.textContent=b;r3.textContent=c;
+   reels[0].textContent=a;
+
+   reels[1].textContent=b;
+
+   reels[2].textContent=c;
 
    if(a===b&&b===c){
 
@@ -264,19 +302,59 @@ function spin(){
 
 }
 
-function resetGame(){
+function claimBonus(){
 
- if(busy)return;
+ const today=new Date().toDateString();
 
- credits=10000;
+ const last=localStorage.getItem("goldenGiftDate");
+
+ const btn=document.getElementById("bonusBtn");
+
+ if(last===today){
+
+  document.getElementById("bonusText").textContent="GIFT ALREADY OPENED TODAY!";
+
+  btn.textContent="COME BACK TOMORROW";
+
+  btn.disabled=true;
+
+  return;
+
+ }
+
+ credits+=500;
 
  update();
 
- document.getElementById("message").textContent="DEMO RESET! GOOD LUCK!";
+ localStorage.setItem("goldenGiftDate",today);
 
- r1.textContent="🍒";r2.textContent="💎";r3.textContent="⭐";
+ document.getElementById("gift").textContent="🎉";
+
+ document.getElementById("bonusText").textContent="CONGRATULATIONS! +500 GC";
+
+ btn.textContent="GIFT OPENED";
+
+ btn.disabled=true;
 
 }
+
+function checkBonus(){
+
+ const today=new Date().toDateString();
+
+ if(localStorage.getItem("goldenGiftDate")===today){
+
+  document.getElementById("bonusText").textContent="GIFT ALREADY OPENED TODAY!";
+
+  document.getElementById("bonusBtn").textContent="COME BACK TOMORROW";
+
+  document.getElementById("bonusBtn").disabled=true;
+
+ }
+
+}
+
+checkBonus();
 
 </script>
 
