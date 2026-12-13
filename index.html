@@ -1,363 +1,187 @@
 
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
 <title>GOLDEN SLOT</title>
-
 <style>
-
 *{box-sizing:border-box}
-
 body{
-
  margin:0;min-height:100vh;text-align:center;
-
  color:#ffe6a0;font-family:Arial,sans-serif;
-
  background:radial-gradient(ellipse at top,#493511,#100d07 55%,#050505);
-
  padding:20px 12px;
-
 }
-
 h1{
-
  font-size:38px;letter-spacing:5px;
-
  color:#ffe49a;text-shadow:0 0 10px #ffbd35,0 0 30px #b77b0c;
-
  margin:22px 0 5px;
-
 }
-
 .subtitle{color:#c6a85f;letter-spacing:3px;font-size:11px}
-
 .panel{
-
  max-width:430px;margin:25px auto;padding:20px 14px;
-
  border:3px solid #c99a35;border-radius:25px;
-
  background:linear-gradient(145deg,#3a2b12,#171108 45%,#090909);
-
  box-shadow:0 0 20px #d69b2b55,inset 0 0 20px #e4b64a22;
-
 }
-
 .label{font-size:12px;color:#d6b76d;letter-spacing:2px}
-
 .balance{
-
  font-size:28px;font-weight:bold;color:#ffe49a;
-
  margin:10px;text-shadow:0 0 12px #d99a26;
-
 }
-
 .machine{
-
  padding:18px 8px;border:3px solid #e4b94e;
-
  border-radius:18px;background:linear-gradient(#100e09,#29200e,#100e09);
-
  box-shadow:inset 0 0 20px #e8b94a55,0 0 15px #bd882b55;
-
 }
-
 .reels{display:flex;justify-content:center;gap:8px}
-
 .reel{
-
  width:30%;height:95px;border-radius:12px;
-
  display:grid;place-items:center;font-size:48px;
-
  background:linear-gradient(145deg,#fff4d0,#c5a75f,#fff0c2);
-
  box-shadow:inset 0 0 10px #70501a;
-
  border:2px solid #fff0bc;
-
 }
-
 .reel.spin{animation:shake .12s infinite alternate}
-
 @keyframes shake{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
-
 button{
-
  border:0;border-radius:40px;padding:15px 35px;
-
  font-size:17px;font-weight:900;letter-spacing:2px;
-
  color:#281900;
-
  background:linear-gradient(180deg,#fff0a7,#e4ad32,#98620a);
-
  box-shadow:0 5px 0 #714606,0 0 25px #ffca4d66;
-
 }
-
 button:active{transform:translateY(3px)}
-
 button:disabled{opacity:.5}
-
 .bet{margin:18px;color:#e7c778;font-size:13px}
-
 #message{min-height:38px;margin:18px 0 0;font-size:15px;color:#ffe49a;font-weight:bold}
-
 .bonus{
-
  max-width:430px;margin:20px auto;padding:20px 12px;
-
  border:2px solid #c99a35;border-radius:20px;
-
  background:linear-gradient(145deg,#32230c,#100d08);
-
  box-shadow:0 0 20px #d69b2b33;
-
 }
-
 .gift{
-
  font-size:65px;display:block;margin:8px auto;
-
  filter:drop-shadow(0 0 12px #ffce54);
-
  animation:gift 1.5s infinite ease-in-out;
-
 }
-
 @keyframes gift{
-
  0%,100%{transform:translateY(0) rotate(-4deg)}
-
  50%{transform:translateY(-8px) rotate(4deg)}
-
 }
-
 .bonus button{margin-top:10px}
-
 .small{font-size:11px;color:#bca36d;margin-top:12px}
-
 footer{font-size:10px;color:#88764f;margin:25px 0}
-
 </style>
-
 </head>
-
 <body>
-
 <h1>GOLDEN SLOT</h1>
-
 <div class="subtitle">★ PREMIUM DEMO GAME ★</div>
 
 <div class="panel">
-
  <div class="label">YOUR VIRTUAL BALANCE</div>
-
  <div class="balance"><span id="credits">10000</span> GC</div>
-
  <div class="machine">
-
   <div class="reels">
-
    <div class="reel" id="r1">🍒</div>
-
    <div class="reel" id="r2">💎</div>
-
    <div class="reel" id="r3">⭐</div>
-
   </div>
-
  </div>
-
  <div class="bet">DEMO BET : 10 VIRTUAL CREDITS</div>
-
  <button id="spin" onclick="spin()">SPIN</button>
-
  <div id="message">GOOD LUCK!</div>
-
  <div class="small">3 MATCH = +100 VIRTUAL CREDITS</div>
-
 </div>
 
 <div class="bonus">
-
  <div class="label">DAILY GIFT</div>
-
  <span class="gift" id="gift">🎁</span>
-
  <div id="bonusText">YOUR DAILY GIFT IS READY!</div>
-
  <button id="bonusBtn" onclick="claimBonus()">OPEN GIFT +500 GC</button>
-
  <div class="small">ONE FREE DEMO GIFT PER DAY</div>
-
 </div>
 
 <footer>GOLDEN SLOT · VIRTUAL CREDITS ONLY<br>NO REAL MONEY · DEMO GAME</footer>
 
 <script>
-
 let credits=10000;
-
 let busy=false;
-
 const symbols=["🍒","🍋","🍇","⭐","💎","7️⃣"];
 
 function update(){
-
  document.getElementById("credits").textContent=credits;
-
 }
-
 function spin(){
-
  if(busy)return;
-
  if(credits<10){
-
   document.getElementById("message").textContent="NO CREDITS LEFT!";
-
   return;
-
  }
-
  busy=true;
-
  credits-=10;
-
  update();
-
  const btn=document.getElementById("spin");
-
  btn.disabled=true;
-
  const reels=[
-
  document.getElementById("r1"),
-
  document.getElementById("r2"),
-
  document.getElementById("r3")];
-
  reels.forEach(r=>r.classList.add("spin"));
-
  let count=0;
-
  const timer=setInterval(()=>{
-
   reels.forEach(r=>r.textContent=symbols[Math.floor(Math.random()*symbols.length)]);
-
   count++;
-
   if(count>=12){
-
    clearInterval(timer);
-
    reels.forEach(r=>r.classList.remove("spin"));
-
    const a=symbols[Math.floor(Math.random()*symbols.length)];
-
    const b=symbols[Math.floor(Math.random()*symbols.length)];
-
    const c=symbols[Math.floor(Math.random()*symbols.length)];
-
    reels[0].textContent=a;
-
    reels[1].textContent=b;
-
    reels[2].textContent=c;
-
    if(a===b&&b===c){
-
     credits+=100;
-
     document.getElementById("message").textContent="🏆 JACKPOT! +100 GC";
-
    }else{
-
     document.getElementById("message").textContent="TRY AGAIN!";
-
    }
-
    update();
-
    btn.disabled=false;
-
    busy=false;
-
   }
-
  },100);
-
 }
-
 function claimBonus(){
-
  const today=new Date().toDateString();
-
  const last=localStorage.getItem("goldenGiftDate");
-
  const btn=document.getElementById("bonusBtn");
-
  if(last===today){
-
   document.getElementById("bonusText").textContent="GIFT ALREADY OPENED TODAY!";
-
   btn.textContent="COME BACK TOMORROW";
-
   btn.disabled=true;
-
   return;
-
  }
-
  credits+=500;
-
  update();
-
  localStorage.setItem("goldenGiftDate",today);
-
  document.getElementById("gift").textContent="🎉";
-
  document.getElementById("bonusText").textContent="CONGRATULATIONS! +500 GC";
-
  btn.textContent="GIFT OPENED";
-
  btn.disabled=true;
-
 }
-
 function checkBonus(){
-
  const today=new Date().toDateString();
-
  if(localStorage.getItem("goldenGiftDate")===today){
-
   document.getElementById("bonusText").textContent="GIFT ALREADY OPENED TODAY!";
-
   document.getElementById("bonusBtn").textContent="COME BACK TOMORROW";
-
   document.getElementById("bonusBtn").disabled=true;
-
  }
-
 }
-
 checkBonus();
-
 </script>
-
 </body>
-
 </html>
