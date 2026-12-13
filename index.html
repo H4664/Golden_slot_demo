@@ -8,7 +8,7 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>GOLDEN SLOT</title>
 
@@ -18,59 +18,121 @@
 
 body{
 
- margin:0;background:#090909;color:#f5d36b;
+ margin:0;min-height:100vh;text-align:center;
 
- font-family:Arial,sans-serif;text-align:center;
+ color:#ffe6a0;font-family:Arial,sans-serif;
 
- padding:25px 15px;
+ background:radial-gradient(ellipse at top,#493511,#100d07 55%,#050505);
 
-}
-
-h1{font-size:34px;letter-spacing:3px;margin-top:35px}
-
-.sub{color:#aaa;font-size:13px}
-
-.game{
-
- max-width:420px;margin:35px auto;padding:25px 15px;
-
- border:2px solid #c99b32;border-radius:18px;
-
- background:linear-gradient(145deg,#252015,#090909);
-
- box-shadow:0 0 25px #8c671b55;
+ padding:20px 12px;
 
 }
 
-.credit{font-size:20px;margin:20px}
+h1{
 
-.reels{display:flex;justify-content:center;gap:10px;margin:25px 0}
+ font-size:38px;letter-spacing:5px;
+
+ color:#ffe49a;text-shadow:0 0 10px #ffbd35,0 0 30px #b77b0c;
+
+ margin:22px 0 5px;
+
+}
+
+.subtitle{color:#c6a85f;letter-spacing:3px;font-size:11px}
+
+.panel{
+
+ max-width:430px;margin:28px auto;padding:20px 14px;
+
+ border:3px solid #c99a35;border-radius:25px;
+
+ background:linear-gradient(145deg,#3a2b12,#171108 45%,#090909);
+
+ box-shadow:0 0 20px #d69b2b55,inset 0 0 20px #e4b64a22;
+
+}
+
+.label{font-size:12px;color:#d6b76d;letter-spacing:2px}
+
+.balance{
+
+ font-size:28px;font-weight:bold;color:#ffe49a;
+
+ margin:10px;text-shadow:0 0 12px #d99a26;
+
+}
+
+.machine{
+
+ padding:18px 8px;border:3px solid #e4b94e;
+
+ border-radius:18px;background:linear-gradient(#100e09,#29200e,#100e09);
+
+ box-shadow:inset 0 0 20px #e8b94a55,0 0 15px #bd882b55;
+
+}
+
+.reels{display:flex;justify-content:center;gap:8px}
 
 .reel{
 
- background:#fff;color:#111;font-size:48px;
+ width:30%;height:95px;border-radius:12px;
 
- width:85px;height:90px;border-radius:12px;
+ display:grid;place-items:center;font-size:48px;
 
- display:grid;place-items:center;
+ background:linear-gradient(145deg,#fff4d0,#c5a75f,#fff0c2);
+
+ box-shadow:inset 0 0 10px #70501a;
+
+ border:2px solid #fff0bc;
 
 }
+
+.reel.spin{animation:shake .12s infinite alternate}
+
+@keyframes shake{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+
+.bet{margin:20px;color:#e7c778;font-size:13px}
 
 button{
 
- background:linear-gradient(135deg,#ffe18a,#b88619);
+ border:0;border-radius:40px;padding:16px 55px;
 
- border:0;border-radius:30px;padding:15px 45px;
+ font-size:19px;font-weight:900;letter-spacing:3px;
 
- font-size:18px;font-weight:bold;color:#171000;
+ color:#281900;
+
+ background:linear-gradient(180deg,#fff0a7,#e4ad32,#98620a);
+
+ box-shadow:0 5px 0 #714606,0 0 25px #ffca4d66;
 
 }
 
-button:disabled{opacity:.5}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #714606}
 
-#message{min-height:30px;margin-top:20px}
+button:disabled{opacity:.6}
 
-footer{color:#777;font-size:12px;margin-top:35px}
+#message{
+
+ min-height:45px;margin:20px 0 0;
+
+ font-size:16px;color:#ffe49a;font-weight:bold;
+
+}
+
+.small{font-size:11px;color:#a99462;margin-top:20px}
+
+.reset{
+
+ margin-top:15px;padding:10px 22px;font-size:12px;
+
+ background:linear-gradient(#ddd,#999);box-shadow:none;
+
+ letter-spacing:1px;
+
+}
+
+footer{font-size:10px;color:#88764f;margin:25px 0}
 
 </style>
 
@@ -80,39 +142,59 @@ footer{color:#777;font-size:12px;margin-top:35px}
 
 <h1>GOLDEN SLOT</h1>
 
-<div class="sub">WELCOME TO DEMO GAME</div>
+<div class="subtitle">★ PREMIUM DEMO GAME ★</div>
 
-<div class="game">
+<div class="panel">
 
- <div class="credit">CREDITS: <span id="credits">10000</span></div>
+ <div class="label">YOUR VIRTUAL BALANCE</div>
 
- <div class="reels">
+ <div class="balance"><span id="credits">10000</span> GC</div>
 
-  <div class="reel" id="r1">🍒</div>
+ <div class="machine">
 
-  <div class="reel" id="r2">🍋</div>
+  <div class="reels">
 
-  <div class="reel" id="r3">🍇</div>
+   <div class="reel" id="r1">🍒</div>
+
+   <div class="reel" id="r2">💎</div>
+
+   <div class="reel" id="r3">⭐</div>
+
+  </div>
 
  </div>
 
- <p>BET: 10 VIRTUAL CREDITS</p>
+ <div class="bet">DEMO BET : 10 VIRTUAL CREDITS</div>
 
  <button id="spin" onclick="spin()">SPIN</button>
 
  <div id="message">GOOD LUCK!</div>
 
+ <div class="small">3 MATCH = +100 VIRTUAL CREDITS</div>
+
+ <button class="reset" onclick="resetGame()">RESET DEMO</button>
+
 </div>
 
-<footer>DEMO ONLY · VIRTUAL CREDITS · NO REAL MONEY</footer>
+<footer>GOLDEN SLOT · VIRTUAL CREDITS ONLY<br>NO REAL MONEY · DEMO GAME</footer>
 
 <script>
 
 let credits=10000;
 
+let busy=false;
+
 const symbols=["🍒","🍋","🍇","⭐","💎","7️⃣"];
 
+function update(){
+
+ document.getElementById("credits").textContent=credits;
+
+}
+
 function spin(){
+
+ if(busy)return;
 
  if(credits<10){
 
@@ -122,33 +204,77 @@ function spin(){
 
  }
 
+ busy=true;
+
  credits-=10;
 
- const a=symbols[Math.floor(Math.random()*symbols.length)];
+ update();
 
- const b=symbols[Math.floor(Math.random()*symbols.length)];
+ const btn=document.getElementById("spin");
 
- const c=symbols[Math.floor(Math.random()*symbols.length)];
+ btn.disabled=true;
 
- document.getElementById("r1").textContent=a;
+ const reels=[r1,r2,r3];
 
- document.getElementById("r2").textContent=b;
+ reels.forEach(r=>r.classList.add("spin"));
 
- document.getElementById("r3").textContent=c;
+ let count=0;
 
- let msg="TRY AGAIN!";
+ const timer=setInterval(()=>{
 
- if(a===b && b===c){
+  reels.forEach(r=>r.textContent=symbols[Math.floor(Math.random()*symbols.length)]);
 
-  credits+=100;
+  count++;
 
-  msg="🎉 JACKPOT! +100 CREDITS";
+  if(count>=12){
 
- }
+   clearInterval(timer);
 
- document.getElementById("credits").textContent=credits;
+   reels.forEach(r=>r.classList.remove("spin"));
 
- document.getElementById("message").textContent=msg;
+   const a=symbols[Math.floor(Math.random()*symbols.length)];
+
+   const b=symbols[Math.floor(Math.random()*symbols.length)];
+
+   const c=symbols[Math.floor(Math.random()*symbols.length)];
+
+   r1.textContent=a;r2.textContent=b;r3.textContent=c;
+
+   if(a===b&&b===c){
+
+    credits+=100;
+
+    document.getElementById("message").textContent="🏆 JACKPOT! +100 GC";
+
+   }else{
+
+    document.getElementById("message").textContent="TRY AGAIN!";
+
+   }
+
+   update();
+
+   btn.disabled=false;
+
+   busy=false;
+
+  }
+
+ },100);
+
+}
+
+function resetGame(){
+
+ if(busy)return;
+
+ credits=10000;
+
+ update();
+
+ document.getElementById("message").textContent="DEMO RESET! GOOD LUCK!";
+
+ r1.textContent="🍒";r2.textContent="💎";r3.textContent="⭐";
 
 }
 
